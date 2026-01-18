@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>CBT Level 4 — Mobile Trap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:100vh;
+    font-family: Arial, sans-serif;
+    color:#fff;
+  }
+
+  .phone {
+    width: 360px;
+    max-width: 95vw;
+    height: 720px;
+    max-height: 95vh;
+    border: 8px solid #222;
+    border-radius: 28px;
+    background:#000;
+    padding: 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+
+  .hidden { display:none; }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .timer {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color:#aaa;
+  }
+
+  .question {
+    font-size: 18px;
+    line-height:1.4;
+    margin-bottom: 20px;
+  }
+
+  .option {
+    border:1px solid #fff;
+    padding:10px;
+    margin:8px 0;
+    width:100%;
+    cursor:pointer;
+  }
+
+  .option:hover {
+    background:#fff;
+    color:#000;
+  }
+
+  .wrong {
+    color:#ff3b3b;
+    font-weight:bold;
+    font-size:22px;
+    margin-bottom: 10px;
+  }
+
+  .explain {
+    font-size:16px;
+    line-height:1.4;
+    color:#ddd;
+  }
+
+  .cta {
+    font-size:18px;
+    font-weight:bold;
+    line-height:1.4;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div id="screen1">
+    <div class="title">CBT Mini Test</div>
+    <div class="timer" id="timer">Waktu: 5</div>
+    <div class="question">
+      Semua burung bisa terbang.<br>
+      Ayam adalah burung.<br><br>
+      Apakah ayam bisa terbang?
+    </div>
+    <div class="option" onclick="answer()">A. Ya</div>
+    <div class="option" onclick="answer()">B. Tidak</div>
+    <div class="option" onclick="answer()">C. Tidak selalu</div>
+    <div class="option" onclick="answer()">D. Tidak bisa disimpulkan</div>
+  </div>
+
+  <div id="screen2" class="hidden">
+    <div class="wrong">SALAH.</div>
+    <div class="explain">
+      Otakmu langsung mengikuti pola.<br><br>
+      Bukan mikir fakta.
+    </div>
+  </div>
+
+  <div id="screen3" class="hidden">
+    <div class="explain">
+      Di ujian asli,<br>
+      kesalahan kecil = gugur.
+    </div>
+  </div>
+
+  <div id="screen4" class="hidden">
+    <div class="cta">
+      CBT seharusnya bukan cuma nilai.<br><br>
+      Tapi nunjukin<br>
+      <b>cara berpikirmu yang salah.</b><br><br>
+      Versi aslinya ada di bio.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let time = 5;
+  const timerEl = document.getElementById("timer");
+  const countdown = setInterval(() => {
+    time--;
+    timerEl.textContent = "Waktu: " + time;
+    if (time <= 0) {
+      clearInterval(countdown);
+      answer();
+    }
+  }, 1000);
+
+  function answer() {
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+
+    setTimeout(() => {
+      document.getElementById("screen2").classList.add("hidden");
+      document.getElementById("screen3").classList.remove("hidden");
+    }, 2000);
+
+    setTimeout(() => {
+      document.getElementById("screen3").classList.add("hidden");
+      document.getElementById("screen4").classList.remove("hidden");
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>
